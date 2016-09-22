@@ -5,6 +5,7 @@
 
     Add below lines
 
+``
     <VirtualHost *:80>
         ServerAdmin webmaster@localhost
         ServerName testhost
@@ -26,5 +27,5 @@
 
         CustomLog ${APACHE_LOG_DIR}/access.log combined
     </VirtualHost>
-
+``
 2. 
