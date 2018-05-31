@@ -1,4 +1,4 @@
-Prerequisites
+### Prerequisites
 
     nodejs > 8
     npm > 6
@@ -6,7 +6,7 @@ Prerequisites
         npm install -g @angular/cli (may be sudo required)
         Test ng
 
-References
+###### References
     https://angular.io/
     http://getbootstrap.com/docs/3.3/
     https://fontawesome.com/v4.7.0/get-started/
@@ -16,10 +16,10 @@ Setup new project <ng new PROJECT_NAME>
 
     cd client
 
-    >>>>>>>>>>>>>>>>>>> OPTIONAL >>>>>>>>>>>>>>>>>>>
+    -------------------- OPTIONAL --------------------
     Update the angular CLI to latest to avoid version related issues:
     npm install --save-dev @angular/cli@latest
-    <<<<<<<<<<<<<<<<<<<          <<<<<<<<<<<<<<<<<<<
+    -------------------- END --------------------
 
     ng serve
     =>> http://localhost:4200
@@ -30,16 +30,17 @@ Setup new project <ng new PROJECT_NAME>
     Alternative start app
     npm start
 
-Bootstrap Installation
+##### Bootstrap Installation
 
     npm install bootstrap@3 jquery --save
 
-Font awesome Installation
+##### Font awesome Installation
 
     npm install font-awesome --save
 
 Link these files to client. and add file paths to the styles and scripts array.
     // client/.angular-cli.json
+```ts
     ....
     "styles": [
         "styles.css",
@@ -51,21 +52,22 @@ Link these files to client. and add file paths to the styles and scripts array.
         "../node_modules/bootstrap/dist/js/bootstrap.min.js"
     ],
     ....
-
+```
 Add body padding to avoid overlapping of our fixed header
-    // client/src/styles.css
+// client/src/styles.css
+```css
     body {
         padding-top: 50px;
     }
-
+```
 Add navbar and a bootstrap container in app.component.html
 
-Router outlet
+##### Router outlet
 
     tell the router where to display the component. To do this, you can add a <router-outlet> element at the end of the template. RouterOutlet is one of the directives provided by the RouterModule
 
-    // client/src/app/app.component.html
-
+// client/src/app/app.component.html
+```html
     <nav class="navbar navbar-inverse navbar-fixed-top">
         <div class="container">
             <div class="navbar-header">
@@ -101,23 +103,23 @@ Router outlet
     <div class="container">
         <router-outlet></router-outlet>
     </div>
-
-Create home component
+```
+##### Create home component
 
     ng g component home
 
-Create notice list component
+##### Create notice list component
 
     ng g component notice/notice-list
 
-Routing
+##### Routing
 
     The app routing file defines the routes of the application, each route contains a path and associated component.
 
     It’s a good idea to refactor the routing configuration into its own class. We will also create an app-routing.module.ts file as a sibling to app.module.ts and add the following code in app-routing.module.ts :
 
-    // client/src/app/app-routing.module.ts
-
+// client/src/app/app-routing.module.ts
+```ts
     import { NgModule } from '@angular/core';
     import { RouterModule, Routes } from '@angular/router';
 
@@ -143,11 +145,11 @@ Routing
     })
 
     export class AppRoutingModule {}
-
+```
 Update AppModule
 
-    // client/src/app/app.module.ts
-
+// client/src/app/app.module.ts
+```ts
     import { BrowserModule } from '@angular/platform-browser';
     import { NgModule } from '@angular/core';
     import { HttpModule } from '@angular/http';
@@ -173,31 +175,31 @@ Update AppModule
         bootstrap: [ AppComponent ]
     })
     export class AppModule { }
-
+```
 import HttpModule on app.module.ts
-
+```ts
     import { HttpModule } from '@angular/http'; 
-
+    
+    ...
     imports: [
         ....
         HttpModule
     ]
-
+```
 Notice Service
 
     Import notice.service in app.module.ts
     // client/src/app/app.module.ts
-
+```ts
     import { NoticeService } from './notice/notice.service';
 
     @NgModule({
         ...
         providers: [ NoticeService ],
-
-
-    Create notice.service 
-    // client/src/app/notice/notice.service.ts
-
+```
+Create notice.service 
+// client/src/app/notice/notice.service.ts
+```ts
     import { Injectable } from '@angular/core';
     import { Headers, Http } from '@angular/http';
 
@@ -235,10 +237,12 @@ Notice Service
             return Promise.reject(error.message || error);
         }
     }
+```
 
-    Use notice.service.ts on notice-list.component.ts
-    // client/src/app/notice/notice-list/notice-list.component.ts
+Use notice.service.ts on notice-list.component.ts
 
+// client/src/app/notice/notice-list/notice-list.component.ts
+```ts
     import { Component, OnInit } from '@angular/core';
     import { NoticeService } from '../notice.service';
 
@@ -258,11 +262,14 @@ Notice Service
             this.noticeService.getNotices().then(response => this.notices = response.data)
         }
     }
+```
 
->>>>>>>>>>>>>>>>>>>>>>>>> Optional Notice Service >>>>>>>>>>>>>>>>>>>>>>>>>
+--------------------- Optional Notice Service ---------------------
+
 Load notice list from server
-    // client/src/app/notice/notice-list/notice-list.component.ts
 
+// client/src/app/notice/notice-list/notice-list.component.ts
+```ts
     import { Component, OnInit } from '@angular/core';
     import { Http } from '@angular/http';
     import 'rxjs/add/operator/map';
@@ -293,11 +300,13 @@ Load notice list from server
             this.notices = data;
         }
     }
-<<<<<<<<<<<<<<<<<<<<<<<<       <<<<<<<<<<<<<<<<<<<<<<<<
+```
+--------------------- END ---------------------
 
 Notice list view
-    // client/src/app/notice/notice-list/notice-list.component.html
 
+// client/src/app/notice/notice-list/notice-list.component.html
+```html
     <a *ngFor="let notice of notices" [routerLink]="['/notices', notice.id]">
         <div class="row list-item">
             <div class="col-sm-12">
@@ -313,10 +322,11 @@ Notice list view
             <strong>No Notices Available</strong>
         </div>
     </div>
-
+```
 styles
-    // client/src/app/notice/notice-list/notice-list.component.css
 
+// client/src/app/notice/notice-list/notice-list.component.css
+```css
     .list-item {
         text-decoration: none;
         color: #676767;
@@ -326,37 +336,37 @@ styles
     .list-item:hover {
         background-color: #f1f1f1;
     }
+```
 
-// ----------------------------------------------------------------------------
-
-View, Edit Notice form
+##### View, Edit Notice form
 
     ng g component notice/notice
 
-    Update client/src/app/app-routing.module.ts with routing
-
+Update client/src/app/app-routing.module.ts with routing
+```ts
     import { NoticeComponent } from './notice/notice/notice.component';
 
     const routes: Routes = [
         ...
         { path: 'notices/:id', component: NoticeComponent }
-
-Model Driven Form
+```
+##### Model Driven Form
 
     import ReactiveFormsModule from @angular/forms 
 
-    // app/app.module.ts
-
+// app/app.module.ts
+```ts
     import { ReactiveFormsModule } from '@angular/forms';
 
     imports: [
         ...
         ReactiveFormsModule
     ]
+```
 
 In notice.component.ts
 import few modules for the model driven form.
-
+```ts
     import { Component, OnInit } from '@angular/core';
     import { FormGroup, FormControl } from '@angular/forms';
     import { ActivatedRoute } from '@angular/router';
@@ -371,13 +381,15 @@ import few modules for the model driven form.
 
         noticeId;
         formdata;
+        isSaving = false;
 
         constructor(private route: ActivatedRoute, private noticeService: NoticeService) { }
 
         ngOnInit() {
-            this.noticeId = this.route.snapshot.paramMap.get('id'));
+            this.noticeId = this.route.snapshot.paramMap.get('id');
 
             this.formdata = new FormGroup({
+                id: new FormControl("new"),
                 title: new FormControl(""),
                 description: new FormControl("")
             });
@@ -398,72 +410,24 @@ import few modules for the model driven form.
         }
 
         onClickSubmit(data) {
-            console.log(data);
+            if (this.isSaving) {
+                return;
+            }
+
+            this.isSaving = true;
+
+            // TODO: Validation
+
+            this.noticeService.saveNotice(data).then(response => {
+                // Success redirect to notice list
+                console.log('response', response);
+            });
         }
     }
+```
 
-Form ui - notice.component.html
-
-    <div class="container">
-        <h4>Notice: {{ formdata.value.title }}</h4>
-
-        <div class="row">
-            <div class="col-sm-12">
-                <form class="form-horizontal" [formGroup]="formdata" (ngSubmit) = "onClickSubmit(formdata.value)">
-                    <div class="form-group">
-                        <label for="title" class="col-sm-3 control-label">Title</label>
-                        <div class="col-sm-9">
-                            <input type="text" class="form-control" placeholder="Title" formControlName="title">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="description" class="col-sm-3 control-label">Description</label>
-                        <div class="col-sm-9">
-                            <textarea class="form-control" rows="2" placeholder="Description" formControlName="description"></textarea>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <div class="col-sm-offset-3 col-sm-9">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fa fa-save"></i>
-                                Save
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-Add Add Notice button on notice-list
-
-    // notice/notice-list/notice-list.component.html
-
-    <div class="row">
-        <a class="btn btn-primary pull-right" routerLink="/notices/new">Add Notice</a>
-    </div>
-
-    <a *ngFor="let notice of notices" [routerLink]="['/notices', notice.id]">
-        <div class="row list-item">
-            <div class="col-sm-12">
-                <h3 class="title">{{ notice.title }}</h3>
-                <p>{{ notice.description && notice.description.length < 100 ? notice.description : notice.description.substring(0, 200) + ' Cont...' }}</p>
-                <span class="muted-text">Last updated at {{ notice.updated_at }}</span>
-            </div>
-        </div>
-    </a>
-
-    <div *ngIf="notices.length <= 0" class="not-available">
-        <div align="center" class="alert alert-info" role="alert">
-            <strong>No Notices Available</strong>
-        </div>
-    </div>
-
-
-notice.service.ts
-
+Update notice.service.ts with save notice method
+```ts
     import { Injectable } from '@angular/core';
     import { Headers, Http, RequestOptions } from '@angular/http';
 
@@ -506,30 +470,21 @@ notice.service.ts
                 return;
             }
 
-            if (data.id == 'new') { // Create Notice
-                console.log('SSS', data);
-                let req = {
-                    method: 'POST',
-                    url: this.apiUrl + '/notices',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Access-Control-Allow-Origin': '*'
-                    },
-                    data: JSON.stringify(data)
-                }
+            let payload = {data: data}
+            let headers = new Headers({ 'Content-Type': 'application/json' });
+            let options = new RequestOptions({ headers: headers });
 
-                let headers = new Headers({ 'Content-Type': 'application/json' });
-                let options = new RequestOptions({ headers: headers });
-                return this.http.post(this.apiUrl + '/notices', data, options)
+            if (data.id == 'new') { // Create Notice
+                let url = `${this.apiUrl}/notices`;
+                return this.http.post(this.apiUrl + '/notices', payload, options)
                     .toPromise()
                     .then(this.handleData)
                     .catch(this.handleError)
             }
 
-            console.log('TTTT', data);
-
             // Update notice
-            return this.http.put(this.apiUrl + '/notices/' + data.id, data)
+            let url = `${this.apiUrl}/notices/${data.id}`;
+            return this.http.put(this.apiUrl + '/notices/' + data.id, payload, options)
                 .toPromise()
                 .then(this.handleData)
                 .catch(this.handleError)
@@ -545,59 +500,106 @@ notice.service.ts
             return Promise.reject(error.message || error);
         }
     }
+```
 
-notice.component.ts
+Form ui - notice.component.html
+```html
+    <div class="container">
+        <h4>Notice: {{ formdata.value.title }}</h4>
 
-    import { Component, OnInit } from '@angular/core';
-    import { FormGroup, FormControl } from '@angular/forms';
-    import { ActivatedRoute } from '@angular/router';
-    import { NoticeService } from '../notice.service';
+        <div class="row">
+            <div class="col-sm-12">
+                <form class="form-horizontal" [formGroup]="formdata" (ngSubmit) = "onClickSubmit(formdata.value)">
+                    <div class="form-group">
+                        <label for="title" class="col-sm-3 control-label">Title</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" placeholder="Title" formControlName="title">
+                        </div>
+                    </div>
 
-    @Component({
-        selector: 'app-notice',
-        templateUrl: './notice.component.html',
-        styleUrls: ['./notice.component.css']
-    })
-    export class NoticeComponent implements OnInit {
+                    <div class="form-group">
+                        <label for="description" class="col-sm-3 control-label">Description</label>
+                        <div class="col-sm-9">
+                            <textarea class="form-control" rows="2" placeholder="Description" formControlName="description"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="col-sm-offset-3 col-sm-9">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-save"></i>
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+```
 
-        noticeId;
-        formdata;
+Add Add Notice button on notice-list
 
-        constructor(private route: ActivatedRoute, private noticeService: NoticeService) { }
+// notice/notice-list/notice-list.component.html
+```html
+    <div class="row">
+        <a class="btn btn-primary pull-right" routerLink="/notices/new">Add Notice</a>
+    </div>
 
-        ngOnInit() {
-            this.noticeId = this.route.snapshot.paramMap.get('id');
+    <a *ngFor="let notice of notices" [routerLink]="['/notices', notice.id]">
+        <div class="row list-item">
+            <div class="col-sm-12">
+                <h3 class="title">{{ notice.title }}</h3>
+                <p>{{ notice.description && notice.description.length < 100 ? notice.description : notice.description.substring(0, 200) + ' Cont...' }}</p>
+                <span class="muted-text">Last updated at {{ notice.updated_at }}</span>
+            </div>
+        </div>
+    </a>
 
-            this.formdata = new FormGroup({
-                id: new FormControl("new"),
-                title: new FormControl(""),
-                description: new FormControl("")
-            });
+    <div *ngIf="notices.length <= 0" class="not-available">
+        <div align="center" class="alert alert-info" role="alert">
+            <strong>No Notices Available</strong>
+        </div>
+    </div>
+```
 
-            if (this.noticeId == 'new') {
-                return;
-            }
 
-            this.noticeService.getNotice(this.noticeId).then(response => {
-                let notice = response.data;
-                this.formdata = new FormGroup({
-                    id: new FormControl(notice.id),
-                    title: new FormControl(notice.title),
-                    description: new FormControl(notice.description)
-                });
-                return;
-            });
-        }
 
-        onClickSubmit(data) {
-            this.noticeService.saveNotice(data)
-            this.noticeService.saveNotice(data).then(response => {
-                // Success redirect to notice list
-                console.log('response', response);
-            });
-            console.log(data);
-        }
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
