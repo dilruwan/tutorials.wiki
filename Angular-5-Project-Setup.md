@@ -562,7 +562,28 @@ Add Add Notice button on notice-list
         </div>
     </div>
 ```
+#### Redirect to notices when saving success
 
+// app-routing.module.ts
+```ts
+const routes: Routes = [
+    ...
+    { path: '', redirectTo: '/notices', pathMatch: 'full' },
+];
+```
+
+// notice.component.ts
+```ts
+import { Router } from '@angular/router';
+// import { ActivatedRoute, Router } from '@angular/router';
+...
+
+constructor(public router: Router) { }
+// constructor(private route: ActivatedRoute, private noticeService: NoticeService, public router: Router) { }
+
+...
+this.router.navigate(['notices']);
+```
 
 
 
