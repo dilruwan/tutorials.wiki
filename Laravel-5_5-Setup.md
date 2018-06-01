@@ -347,7 +347,7 @@ Use above generated Notice resources inside Notice controller
         public function create($data)
         {
             try {
-                $notice = new Notice;
+                $notice = new Notice();
 
                 // TODO: Validation
 
