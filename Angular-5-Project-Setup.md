@@ -1,3 +1,5 @@
+Angular 5 Project Setup
+
 ### Prerequisites
 
     nodejs > 8
@@ -15,6 +17,7 @@ Setup new project <ng new PROJECT_NAME>
     ng new client
 
 ----------------- OPTIONAL ------------------
+
 If angular cli is latest version and install angular 6: update package.json
 ```json
 {
@@ -93,6 +96,8 @@ If angular cli is latest version and install angular 6: update package.json
     }
 }
 ```
+----------------- END ------------------
+
 
     cd client
 
