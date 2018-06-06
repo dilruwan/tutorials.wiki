@@ -1,5 +1,3 @@
-Angular 5 Project Setup
-
 ### Prerequisites
 
     nodejs > 8
